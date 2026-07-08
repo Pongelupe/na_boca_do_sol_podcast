@@ -13,15 +13,23 @@ O **Na Boca do Sol** é um podcast que divulga textos marxistas de domínio púb
 ├── frontend/      # Site estático (Astro + GitHub Pages)
 ├── tools/         # Gerenciamento de conteúdo (índice, episódios, README)
 ├── arquivos/      # Dados dos autores e episódios
-├── Makefile       # Orquestração de tarefas
-└── DEPLOY.md      # Instruções de deploy (S3, GitHub Pages)
+└── Makefile       # Orquestração de tarefas
 ```
 
 ## Início Rápido
 
 ```bash
-# Gerar episódio
+# Gerar episódio (Docker com GPU)
 make podcast URL=https://www.marxists.org/portugues/autor/ano/texto.htm
+
+# Gerar episódio (Docker sem GPU)
+make podcast-cpu URL=https://www.marxists.org/portugues/autor/ano/texto.htm
+
+# Gerar episódio (venv local, sem Docker)
+make podcast-local URL=https://www.marxists.org/portugues/autor/ano/texto.htm
+
+# Gerar múltiplos episódios em lote
+make batch FILE=urls.txt
 
 # Mover episódio para autor (interativo com fzf)
 make add FOLDER=./Titulo_do_Episodio
