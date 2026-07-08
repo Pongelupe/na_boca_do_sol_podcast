@@ -12,3 +12,8 @@ frontend/node_modules/
 tools/.venv/
 __pycache__/
 .sisyphus/
+youtube_output/
+
+# Generated podcast episode output (moved to arquivos/ after processing)
+podcast/*/
+!podcast/sounds/
