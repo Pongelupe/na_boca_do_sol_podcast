@@ -48,6 +48,18 @@ make build
 
 # Dev server
 make dev
+
+# Gerar imagem para Instagram (1600x1600)
+make instagram EPISODE=arquivos/autor/Titulo_do_Episodio
+
+# Gerar vídeo para YouTube (thumbnail + áudio + legendas)
+make youtube EPISODE=arquivos/autor/Titulo_do_Episodio
+
+# YouTube com tema claro e legendas embutidas (hardcoded)
+make youtube EPISODE=arquivos/autor/Titulo_do_Episodio THEME=light BURN=1
+
+# Gerar vídeos do YouTube para todos os episódios
+make youtube-all
 ```
 
 ## Requisitos
