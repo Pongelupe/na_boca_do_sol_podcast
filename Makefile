@@ -90,7 +90,7 @@ instagram: $(VENV)
 	$(VENV)/bin/python tools/generate_instagram.py --episode "$(EPISODE)" $(if $(THEME),--theme $(THEME))
 
 youtube: $(VENV)
-	$(VENV)/bin/python tools/generate_youtube.py --episode "$(EPISODE)" $(if $(THEME),--theme $(THEME))
+	$(VENV)/bin/python tools/generate_youtube.py --episode "$(EPISODE)" $(if $(THEME),--theme $(THEME)) $(if $(BURN),--burn)
 
 youtube-all: $(VENV)
-	@find arquivos -name "*_timestamps.json" -exec sh -c 'dir=$$(dirname "$$1"); $(VENV)/bin/python tools/generate_youtube.py --episode "$$dir" $(if $(THEME),--theme $(THEME))' _ {} \;
+	@find arquivos -name "*_timestamps.json" -exec sh -c 'dir=$$(dirname "$$1"); $(VENV)/bin/python tools/generate_youtube.py --episode "$$dir" $(if $(THEME),--theme $(THEME)) $(if $(BURN),--burn)' _ {} \;
