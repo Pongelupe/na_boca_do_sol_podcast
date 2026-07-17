@@ -1,4 +1,4 @@
-.PHONY: build dev generate add index update deploy docker clean podcast podcast-local batch mp3 upload instagram rss
+.PHONY: build dev generate add index update deploy docker clean podcast podcast-local batch mp3 upload instagram youtube youtube-all rss
 
 # Frontend
 build: generate rss
@@ -18,6 +18,9 @@ index:
 	mkdir -p $(DIR)
 	python3 tools/index_to_md.py $(URL) $(DIR) > $(DIR)/README.md
 
+update:
+	./tools/update_readme.sh
+
 # Cleanup
 clean:
 	rm -rf frontend/node_modules frontend/dist frontend/.astro frontend/src/content/authors frontend/src/content/books
@@ -31,8 +34,16 @@ clean-content:
 podcast:
 	cd podcast && docker run -v ./:/app --gpus all nbsp $(URL)
 
-podcast-local:
-	cd podcast && pip install -q -r requirements.txt && ./podcast.sh $(URL)
+podcast-cpu:
+	cd podcast && docker run -v ./:/app nbsp $(URL)
+
+PODCAST_VENV := podcast/.venv
+$(PODCAST_VENV):
+	python3 -m venv $(PODCAST_VENV)
+	$(PODCAST_VENV)/bin/pip install -q -r podcast/requirements.txt
+
+podcast-local: $(PODCAST_VENV)
+	cd podcast && .venv/bin/python -m pip install -q -r requirements.txt && PATH=".venv/bin:$$PATH" ./podcast.sh $(URL)
 
 batch:
 	cd podcast && ./batch_podcast.sh $(FILE)
@@ -77,3 +88,9 @@ $(VENV):
 
 instagram: $(VENV)
 	$(VENV)/bin/python tools/generate_instagram.py --episode "$(EPISODE)" $(if $(THEME),--theme $(THEME))
+
+youtube: $(VENV)
+	$(VENV)/bin/python tools/generate_youtube.py --episode "$(EPISODE)" $(if $(THEME),--theme $(THEME))
+
+youtube-all: $(VENV)
+	@find arquivos -name "*_timestamps.json" -exec sh -c 'dir=$$(dirname "$$1"); $(VENV)/bin/python tools/generate_youtube.py --episode "$$dir" $(if $(THEME),--theme $(THEME))' _ {} \;
